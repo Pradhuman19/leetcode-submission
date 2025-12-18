@@ -47,3 +47,20 @@ function extractResponse() : ExtractResponse {
 
 }
 
+
+chrome.runtime.onMessage.addListener((message, _, sendResponse) => {
+  if (message?.type === "EXTRACT_CODE") {
+    try {
+      const data = extractResponse();
+      sendResponse({ success: true, data });
+    } catch (err: any) {
+      sendResponse({
+        success: false,
+        error: err.message || "Extraction failed"
+      });
+    }
+  }
+
+  return true; // allow async response
+});
+
